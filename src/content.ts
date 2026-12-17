@@ -32,7 +32,7 @@ export const projects: Project[] = [
     facts: [
       { value: "2nd", label: "of 102 teams in the AFRETEC-UNILAG health challenge" },
       { value: "₦1.5m", label: "grant won by the team" },
-      { value: "2026", label: "NextGen Innovator Award, from NBTI" },
+      { value: "2026", label: "NextGen Innovation Challenge grand finalist" },
     ],
     stack: "C++, Arduino, ESP32, Node.js, FastAPI, React Native",
     link: { href: "https://tau.edu.ng/news-page.php?i=336", label: "Read the announcement" },
@@ -117,7 +117,7 @@ export const education: Entry[] = [
   { title: "BSc Computer Science", org: "Thomas Adewumi University, Kwara State", when: "2022 – 2026" },
 ];
 export const awards: Entry[] = [
-  { title: "NextGen Innovator Award", org: "National Board for Technology Incubation (NBTI)", what: "For MedPatch, at the NextGen Innovation Challenge. The grand finale was in London.", when: "2026" },
+  { title: "NextGen Grand Finalist", org: "National Board for Technology Incubation (NBTI)", what: "For MedPatch, at the NextGen Innovation Challenge. The grand finale was in London.", when: "2026" },
   {
     title: "First runner-up",
     org: "AFRETEC-UNILAG Innovation-in-Health Challenge",
@@ -130,7 +130,7 @@ export const awards: Entry[] = [
 export type Card = { title: string; what: string; href?: string; image?: { src: string; width: number; height: number; alt: string; whole?: boolean } };
 export const cards: Card[] = [
   {
-    title: "NextGen Innovator Award",
+    title: "NextGen Grand Finalist",
     what: "NBTI, 2026",
     image: {
       src: "/nextgen-award.jpg", width: 800, height: 450,
