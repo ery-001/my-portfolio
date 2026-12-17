@@ -8,7 +8,7 @@ const text = Instrument_Sans({ subsets: ["latin"], variable: "--text" });
 
 const name = person.name.join(" ");
 export const metadata: Metadata = {
-  title: `${name}, ${person.role.toLowerCase()}`,
+  title: `${name}, ${person.role}`,
   description: person.intro,
   openGraph: { title: name, description: person.intro, type: "profile" },
 };

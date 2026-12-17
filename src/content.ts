@@ -1,14 +1,14 @@
 // Everything the site says lives here. Edit this file, not the components.
 
 export const person = {
-  name: ["Ajayi", "Erioluwa"],
-  role: "Full-stack developer",
+  name: ["Erioluwa", "Ajayi"],
+  role: "Full-stack and DevOps engineer",
   intro:
     "I build whole systems, from the database to the last pixel. So far: an award-winning health patch, a coach booking service, an X-ray model and a tool for shipping other people’s code.",
   github: "https://github.com/ery-001",
   linkedin: "https://www.linkedin.com/in/ajayiery",
-  // Add an address here and the contact form writes to it. Until then it hands the message to LinkedIn.
-  email: "",
+  // Shown publicly. The contact form saves to the database and doesn't use it, except as a fallback.
+  email: "ajayiery@gmail.com",
 };
 
 export type Project = {
@@ -28,15 +28,15 @@ export const projects: Project[] = [
     id: "patch",
     name: "MedPatch",
     line: "A wearable patch that looks for disease early",
-    body: "Tiny needles read markers in the fluid just under the skin, and machine learning looks for early signs of illnesses like malaria and diabetes. I built all the software: the serial reader that takes data off the patch, the model, and the web app. Oluwatodunni Obafemi led our team of four, with two nursing researchers.",
+    body: "Tiny needles read markers in the fluid just under the skin, and machine learning looks for early signs of illnesses like malaria and diabetes. I built all the software: the microcontroller code and serial reader that take data off the patch, the APIs, the model and the app. Oluwatodunni Obafemi led our team of four, with two nursing researchers.",
     facts: [
-      { value: "2nd", label: "in the AFRETEC-UNILAG health challenge, 2025" },
-      { value: "102", label: "teams entered from across Nigeria" },
+      { value: "2nd", label: "of 102 teams in the AFRETEC-UNILAG health challenge" },
       { value: "₦1.5m", label: "grant won by the team" },
+      { value: "2026", label: "NextGen Innovator Award, from NBTI" },
     ],
-    stack: "Arduino, Python, machine learning",
+    stack: "C++, Arduino, ESP32, Node.js, FastAPI, React Native",
     link: { href: "https://tau.edu.ng/news-page.php?i=336", label: "Read the announcement" },
-    note: "Working prototype.",
+    note: "Working prototype, now a company: MedPatch Technologies Ltd, which I co-founded.",
   },
   {
     id: "road",
@@ -87,32 +87,82 @@ export const more = [
 
 // Each tool is listed with the work that proves it.
 export const tools = [
-  { name: "Next.js", used: ["EKSTA Booking", "DevDeploy", "This site"] },
+  { name: "Next.js", used: ["EKSTA Booking", "DevDeploy", "Waterpoints", "Nairanest", "This site"] },
   { name: "TypeScript", used: ["EKSTA Booking", "DevDeploy", "This site"] },
-  { name: "FastAPI", used: ["DevDeploy"] },
-  { name: "PostgreSQL", used: ["EKSTA Booking", "DevDeploy"] },
+  { name: "Node.js", used: ["MedPatch", "Waterpoints", "Nairanest"] },
+  { name: "FastAPI", used: ["DevDeploy", "MedPatch", "Waterpoints", "Nairanest"] },
+  { name: "React Native", used: ["MedPatch", "Waterpoints"] },
+  { name: "PostgreSQL", used: ["EKSTA Booking", "DevDeploy", "Waterpoints", "Nairanest"] },
+  { name: "Docker", used: ["DevDeploy", "Waterpoints", "Nairanest"] },
   { name: "Kubernetes", used: ["DevDeploy"] },
-  { name: "Docker", used: ["DevDeploy"] },
-  { name: "Redis", used: ["DevDeploy"] },
+  { name: "AWS", used: ["Nairanest"] },
   { name: "TensorFlow", used: ["Fracture detection"] },
   { name: "Three.js", used: ["This site"] },
   { name: "Django", used: ["Promage", "JWT Auth"] },
 ];
 
-// Copy these from LinkedIn. Each section stays hidden until it has an entry.
-export type Entry = { title: string; org: string; when?: string; href?: string };
+// Newest first. A section stays hidden until it has an entry.
+export type Entry = { title: string; org?: string; what?: string; when?: string; href?: string };
 export const experience: Entry[] = [
-  { title: "Assistant Software Director", org: "NACOS, the computing students’ association, Thomas Adewumi University", when: "2025" },
+  { title: "Co-Founder", org: "MedPatch Technologies Ltd", what: "The company behind the MedPatch wearable above." },
+  { title: "Software Engineer", org: "Pavilion Labs", what: "Full-stack applications, REST APIs and the pipelines that ship them.", when: "Apr 2026 – now" },
+  { title: "Software Engineer", org: "Nairanest Finance", what: "A loan approval system with one-time-password sign-in, a custom CMS, and automated releases to AWS.", when: "Jun – Aug 2026" },
+  { title: "AI Researcher", org: "Thomas Adewumi University", what: "Undergraduate research behind the fracture detection model above.", when: "Jan – Aug 2026" },
+  { title: "Full Stack Engineer", org: "Waterpoints Multiconcepts", what: "A learning platform for web and mobile, with AI that processes documents and drafts assessments.", when: "Sep 2025 – Nov 2026" },
+  { title: "Student Intern", org: "Ekiti State Water and Sanitation Regulatory Agency", when: "Aug – Nov 2025" },
+  { title: "Assistant Software Director", org: "NACOS, the computing students’ association, Thomas Adewumi University", when: "Nov 2024 – Jul 2025" },
+  { title: "Student Intern", org: "Ekiti State Bureau of ICT", when: "Aug – Nov 2024" },
 ];
 export const education: Entry[] = [
-  { title: "BSc Computer Science", org: "Thomas Adewumi University, Kwara State", when: "2026" },
+  { title: "BSc Computer Science", org: "Thomas Adewumi University, Kwara State", when: "2022 – 2026" },
 ];
 export const awards: Entry[] = [
+  { title: "NextGen Innovator Award", org: "National Board for Technology Incubation (NBTI)", what: "For MedPatch, at the NextGen Innovation Challenge. The grand finale was in London.", when: "2026" },
   {
     title: "First runner-up",
-    org: "AFRETEC-UNILAG Innovation-in-Health Challenge, with Team MedPatch",
+    org: "AFRETEC-UNILAG Innovation-in-Health Challenge",
+    what: "With Team MedPatch, second of 102 teams from 24 universities.",
     when: "June 2025",
     href: "https://tau.edu.ng/news-page.php?i=336",
   },
 ];
-export const certifications: Entry[] = [];
+// The row of cards under the awards. A card without an image shows the drawn trophy.
+export type Card = { title: string; what: string; href?: string; image?: { src: string; width: number; height: number; alt: string; whole?: boolean } };
+export const cards: Card[] = [
+  {
+    title: "NextGen Innovator Award",
+    what: "NBTI, 2026",
+  },
+  {
+    title: "Second prize, ₦1.5m",
+    what: "AFRETEC-UNILAG finale, 2025",
+    href: "https://tau.edu.ng/news-page.php?i=336",
+    image: {
+      src: "/medpatch-team.jpg", width: 900, height: 472,
+      alt: "Team MedPatch on stage, holding a large cheque marked second team prize, 1,500,000 naira",
+    },
+  },
+  {
+    title: "IBM DevOps certificate",
+    what: "14 courses, 2026",
+    href: "https://cognitiveclass.ai/certificates/b8a7596c-d422-4188-aa38-865b97b5cd79",
+    image: {
+      src: "/ibm-devops-certificate.jpg", width: 1200, height: 870, whole: true,
+      alt: "IBM DevOps and Software Engineering Professional Certificate, awarded to Ajayi Erioluwa",
+    },
+  },
+];
+// Add href with the credential link to each one so visitors can verify it.
+export const certifications: Entry[] = [
+  {
+    title: "DevOps and Software Engineering",
+    org: "IBM Professional Certificate",
+    what: "14 courses, from Agile and testing to application security and monitoring, with a capstone project.",
+    when: "Oct 2026",
+    href: "https://cognitiveclass.ai/certificates/b8a7596c-d422-4188-aa38-865b97b5cd79",
+  },
+  { title: "Scalable Web Applications on Kubernetes", org: "IBM, on Cognitive Class", when: "Oct 2026", href: "https://courses.cognitiveclass.ai/certificates/1d20c51a1a654f0a925ec45c8225a5c3" },
+  { title: "Docker Essentials", org: "IBM, on Cognitive Class", when: "Oct 2026", href: "https://courses.cognitiveclass.ai/certificates/4fc8069af3c04e6a826370d956477641" },
+  { title: "Technical Writing Essentials" },
+  { title: "Microsoft Office Specialist", org: "Excel 2013" },
+];

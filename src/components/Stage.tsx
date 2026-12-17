@@ -50,6 +50,9 @@ export default function Stage() {
       update();
     });
 
+    const launch = () => field.current?.launch();
+    addEventListener("message-sent", launch);
+
     measure();
     addEventListener("scroll", update, { passive: true });
     const ro = new ResizeObserver(measure);
@@ -90,6 +93,12 @@ export default function Stage() {
           });
         });
 
+        // The award cards are dealt onto the page.
+        gsap.from(".cards li", {
+          opacity: 0, y: 70, rotate: (i) => [-7, 4, 8][i % 3], duration: 1, ease: "expo.out", stagger: 0.12,
+          scrollTrigger: { trigger: ".cards", start: "top 88%" },
+        });
+
         gsap.from(".tools li", {
           opacity: 0, y: 30, duration: 0.7, ease: "expo.out", stagger: 0.04,
           scrollTrigger: { trigger: ".tools", start: "top 80%" },
@@ -99,6 +108,7 @@ export default function Stage() {
 
     return () => {
       dead = true;
+      removeEventListener("message-sent", launch);
       removeEventListener("scroll", update);
       ro.disconnect();
       gsap.ticker.remove(raf);

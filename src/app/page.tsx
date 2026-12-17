@@ -1,27 +1,44 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { GROUNDS } from "@/lib/grounds";
 import Stage from "@/components/Stage";
 import MessageForm from "@/components/MessageForm";
 import Tools from "@/components/Tools";
-import { awards, certifications, education, experience, more, person, projects, type Entry } from "@/content";
+import Trophy from "@/components/Trophy";
+import { awards, cards, certifications, education, experience, more, person, projects, type Card, type Entry } from "@/content";
+
+// Vercel has no permanent disk for the SQLite file, so there the form opens an email instead.
+const canSave = !process.env.VERCEL;
 
 const short = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
 
-function Entries({ title, items }: { title: string; items: Entry[] }) {
+function Entries({ title, items, children }: { title: string; items: Entry[]; children?: ReactNode }) {
   if (!items.length) return null;
   return (
     <section className="entries">
       <h2>{title}</h2>
       <ul>
         {items.map((e) => (
-          <li key={e.title + e.org}>
+          <li key={e.title + (e.org ?? "")}>
             <b>{e.href ? <a href={e.href}>{e.title}</a> : e.title}</b>
-            <span>{e.org}</span>
+            {e.org && <span>{e.what ? <><strong>{e.org}</strong><br />{e.what}</> : e.org}</span>}
             {e.when && <span>{e.when}</span>}
           </li>
         ))}
       </ul>
+      {children}
     </section>
+  );
+}
+
+function CardFace({ title, what, image }: Card) {
+  return (
+    <>
+      <span className={image?.whole ? "pic whole" : "pic"}>
+        {image ? <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" /> : <Trophy />}
+      </span>
+      <b>{title}</b>
+      <span>{what}</span>
+    </>
   );
 }
 
@@ -77,7 +94,15 @@ export default function Home() {
             <h2>What I work with, and where I’ve used it</h2>
             <Tools />
           </section>
-          <Entries title="Awards" items={awards} />
+          <Entries title="Experience" items={experience} />
+          <Entries title="Awards" items={awards}>
+            <ul className="cards" aria-label="Award pictures">
+              {cards.map((c) => (
+                <li key={c.title}>{c.href ? <a href={c.href}><CardFace {...c} /></a> : <div><CardFace {...c} /></div>}</li>
+              ))}
+            </ul>
+          </Entries>
+          <Entries title="Certifications" items={certifications} />
           <section className="more">
             <h2>Also built</h2>
             <ul>
@@ -88,18 +113,16 @@ export default function Home() {
               ))}
             </ul>
           </section>
-          <Entries title="Experience" items={experience} />
           <Entries title="Education" items={education} />
-          <Entries title="Certifications" items={certifications} />
         </div>
 
         <section className="end" style={{ "--own": GROUNDS[projects.length + 1] } as CSSProperties} data-scene aria-labelledby="contact-h">
           <div className="panel" id="contact">
             <h2 id="contact-h">Let’s talk</h2>
-            <p className="line">Tell me what you’re building, what’s in the way, and when you need it.</p>
-            <MessageForm email={person.email} linkedin={person.linkedin} />
+            <p className="line">Tell me what you’re building, what’s in the way, and when you need it. I’m based in Abuja, Nigeria.</p>
+            <MessageForm email={person.email} saves={canSave} />
             <div className="ways">
-              {person.email && <a href={`mailto:${person.email}`}><b>Email</b><span>{person.email}</span></a>}
+              <a href={`mailto:${person.email}`}><b>Email</b><span>{person.email}</span></a>
               <a href={person.linkedin}><b>LinkedIn</b><span>{short(person.linkedin)}</span></a>
               <a href={person.github}><b>GitHub</b><span>{short(person.github)}</span></a>
             </div>

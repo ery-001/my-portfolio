@@ -5,7 +5,7 @@ import { GROUNDS } from "./grounds";
 const vertex = /* glsl */ `
 attribute vec4 s0, s1, s2, s3, s4, s5;
 attribute vec3 seed;
-uniform float uP, uTime, uSize, uSpin, uScale, uIntro;
+uniform float uFly, uP, uTime, uSize, uSpin, uScale, uIntro;
 uniform vec3 uShift;
 uniform vec2 uMouse;
 uniform float uAspect, uPush, uClear;
@@ -90,7 +90,8 @@ vec4 scene(int i){
     }
     if (s.y < 50.0) s.xy = rot(-climb) * s.xy;
     s.y += 0.1 * sin(t * 1.3);
-    s.x += 0.5;
+    s.x += 0.5 + uFly;
+    s.y += abs(uFly) * 0.22 * sign(uFly);
     s.xyz = place(s.xyz * 0.95, -0.5 + uSpin);
     return s;
   }
@@ -166,6 +167,8 @@ export type Field = {
   /** p: scene progress 0–5. q: progress through the current scene, 0–1. */
   set(p: number, q: number): void;
   pause(v: boolean): void;
+  /** Sends the paper plane off to the right; a moment later it glides back in. */
+  launch(): void;
   dispose(): void;
 };
 
@@ -189,7 +192,7 @@ export function createField(canvas: HTMLCanvasElement, backdrop: HTMLElement, op
     uP: { value: 0 }, uTime: { value: 0 }, uSize: { value: 1 }, uSpin: { value: 0 }, uScale: { value: 1 },
     uIntro: { value: opts.still ? 1 : 0 }, uShift: { value: new THREE.Vector3() },
     uMouse: { value: new THREE.Vector2(9, 9) }, uAspect: { value: 1 }, uPush: { value: 0 },
-    uHot: { value: new THREE.Color() }, uClear: { value: 0 },
+    uHot: { value: new THREE.Color() }, uClear: { value: 0 }, uFly: { value: 0 },
   };
   const mat = new THREE.ShaderMaterial({
     vertexShader: vertex, fragmentShader: fragment, uniforms: u, transparent: true, depthWrite: false, depthTest: false,
@@ -213,6 +216,7 @@ export function createField(canvas: HTMLCanvasElement, backdrop: HTMLElement, op
   let raf = 0;
   let last = performance.now();
   let slow = 0;
+  let flight = 0; // seconds since launch, 0 when not flying
   let iris = [74, 50];
   let reach = 0;
 
@@ -270,6 +274,11 @@ export function createField(canvas: HTMLCanvasElement, backdrop: HTMLElement, op
     now.q += (goal.q - now.q) * k;
     if (!paused) {
       u.uTime.value += dt;
+      if (flight) {
+        flight += dt;
+        u.uFly.value = flight < 1.1 ? 13 * (flight / 1.1) ** 3 : -13 * (1 - Math.min(1, (flight - 1.1) / 1.9)) ** 3;
+        if (flight > 3) flight = u.uFly.value = 0;
+      }
       u.uIntro.value = Math.min(1, u.uIntro.value + dt / 1.6);
     } else u.uIntro.value = 1;
     u.uPush.value += ((paused ? 0 : mouse.on) - u.uPush.value) * k;
@@ -310,6 +319,9 @@ export function createField(canvas: HTMLCanvasElement, backdrop: HTMLElement, op
     },
     pause(v) {
       paused = v || opts.still;
+    },
+    launch() {
+      if (!paused) flight = 0.001;
     },
     dispose() {
       cancelAnimationFrame(raf);
