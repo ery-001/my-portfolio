@@ -6,7 +6,8 @@ One field of particles that becomes each project as you scroll. Next.js, three.j
 npm install
 npm run dev      # http://localhost:3000
 npm run build && npm start
-npm run messages # read what people sent through the contact form
+npm run messages      # read messages saved on this computer
+npm run messages:live # read messages from the live site (needs Vercel sign-in)
 ```
 
 - `src/content.ts`: all the words. Add your experience, education and certifications here; each section appears once it has an entry.

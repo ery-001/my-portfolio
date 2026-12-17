@@ -11,6 +11,7 @@
     "build": "next build",
     "start": "next start",
     "messages": "node scripts/messages.ts",
+    "messages:live": "npx vercel env run -e production -- node scripts/messages.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
