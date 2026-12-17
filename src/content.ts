@@ -132,6 +132,10 @@ export const cards: Card[] = [
   {
     title: "NextGen Innovator Award",
     what: "NBTI, 2026",
+    image: {
+      src: "/nextgen-award.jpg", width: 800, height: 450,
+      alt: "Award plaque presented to MedPatch for reaching the grand finale of the NextGen Innovation Challenge 2026",
+    },
   },
   {
     title: "Second prize, ₦1.5m",
