@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 
 const HOUR = 3_600_000;
 const PER_VISITOR = 5; // an hour
-const PER_DAY = 200; // from everyone, so a bot can't fill the disk
+const PER_DAY = 200; // from everyone, so a bot can't fill the database
 const recent = new Map<string, number[]>();
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
@@ -44,8 +44,8 @@ export async function POST(req: Request) {
 
   const who = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
   try {
-    if (tooMany(who) || countToday() >= PER_DAY) return fail("Too many messages for now. Please email me instead.", 429);
-    save({ name, email, message });
+    if (tooMany(who) || (await countToday()) >= PER_DAY) return fail("Too many messages for now. Please email me instead.", 429);
+    await save({ name, email, message });
   } catch (e) {
     console.error("Could not save a contact message:", e);
     return fail("Your message wasn’t saved. Please email me instead.", 500);

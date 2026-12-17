@@ -6,8 +6,8 @@ import Tools from "@/components/Tools";
 import Trophy from "@/components/Trophy";
 import { awards, cards, certifications, education, experience, more, person, projects, type Card, type Entry } from "@/content";
 
-// Vercel has no permanent disk for the SQLite file, so there the form opens an email instead.
-const canSave = !process.env.VERCEL;
+// Vercel keeps no local files, so there the form needs Turso. Without it, it opens an email instead.
+const canSave = !process.env.VERCEL || !!process.env.TURSO_DATABASE_URL;
 
 const short = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
 

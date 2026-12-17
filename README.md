@@ -16,6 +16,8 @@ npm run messages # read what people sent through the contact form
 
 ## Contact messages
 
-The form posts to `src/app/api/contact/route.ts`, which saves to SQLite at `data/messages.db` (set `DATABASE_PATH` to move it). The file holds other people's details, so git ignores it. It needs Node 24+ and a host with a permanent disk: on serverless hosts such as Vercel, local files are not kept, so there the form opens the visitor's email app instead.
+The form posts to `src/app/api/contact/route.ts`. With `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` set, messages are saved to that Turso database. Without them they go to a local SQLite file, `data/messages.db` (set `DATABASE_PATH` to move it), which git ignores because it holds other people's details.
+
+Vercel keeps no local files, so a Vercel build without Turso opens the visitor's email app instead. Redeploy after adding the variables.
 
 Visitors who ask their system for reduced motion get still shapes and no scroll effects.

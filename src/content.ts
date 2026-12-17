@@ -98,7 +98,7 @@ export const tools = [
   { name: "AWS", used: ["Nairanest"] },
   { name: "TensorFlow", used: ["Fracture detection"] },
   { name: "Three.js", used: ["This site"] },
-  { name: "Django", used: ["Promage", "JWT Auth"] },
+  { name: "Python", used: ["MedPatch", "Fracture detection", "DevDeploy", "Promage", "JWT Auth"] },
 ];
 
 // Newest first. A section stays hidden until it has an entry.
