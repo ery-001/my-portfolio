@@ -8,9 +8,11 @@ const text = Instrument_Sans({ subsets: ["latin"], variable: "--text" });
 
 const name = person.name.join(" ");
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ajayi-erioluwa.vercel.app"),
   title: `${name}, ${person.role}`,
   description: person.intro,
   openGraph: { title: name, description: person.intro, type: "profile" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#9b2d12" };
 

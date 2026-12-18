@@ -69,18 +69,9 @@ export default function Stage() {
       gsap.ticker.lagSmoothing(0);
 
       ctx = gsap.context(() => {
-        gsap.from(".hero h1 i", { fontStretch: "50%", opacity: 0, yPercent: 30, duration: 1.3, ease: "expo.out", stagger: 0.035 });
-        gsap.from(".hero .intro", { opacity: 0, y: 24, duration: 1, delay: 0.6, ease: "power3.out" });
         gsap.to(".hero h1 span", {
           xPercent: (i) => (i ? 14 : -14), ease: "none",
           scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-        });
-
-        gsap.utils.toArray<HTMLElement>(".panel").forEach((panel) => {
-          gsap.from(panel.querySelectorAll("h2, .line, .body, .facts > div, .foot, .ways, .note"), {
-            opacity: 0, y: 46, duration: 0.9, ease: "expo.out", stagger: 0.06,
-            scrollTrigger: { trigger: panel, start: "top 72%", toggleActions: "play none none reverse" },
-          });
         });
 
         // On wide screens the panel is pinned, so let it leave before the next scene forms.
@@ -91,17 +82,6 @@ export default function Stage() {
               scrollTrigger: { trigger: ch, start: "bottom 118%", end: "bottom 82%", scrub: true },
             });
           });
-        });
-
-        // The award cards are dealt onto the page.
-        gsap.from(".cards li", {
-          opacity: 0, y: 70, rotate: (i) => [-7, 4, 8][i % 3], duration: 1, ease: "expo.out", stagger: 0.12,
-          scrollTrigger: { trigger: ".cards", start: "top 88%" },
-        });
-
-        gsap.from(".tools li", {
-          opacity: 0, y: 30, duration: 0.7, ease: "expo.out", stagger: 0.04,
-          scrollTrigger: { trigger: ".tools", start: "top 80%" },
         });
       });
     }
