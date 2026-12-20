@@ -106,6 +106,7 @@ export const more: { name: string; what: string; href?: string; year: string }[]
   { name: "Face Recognition", what: "Names registered people live on a webcam feed and marks everyone else as unknown, with Python and OpenCV", year: "2025" },
   { name: "Promage", what: "Project management API with live task updates over WebSockets", href: "https://github.com/ery-001/project-management-system", year: "2025" },
   { name: "JWT Auth", what: "Sign-up, email activation and password reset, ready to drop into Django", href: "https://github.com/ery-001/Authentication-BasicAuth-SImpleJWT", year: "2025" },
+  { name: "Social Network", what: "A social networking platform with sign-in, feeds, friend requests, groups and media uploads", year: "2024" },
 ];
 
 // Each tool is listed with the work that proves it.
