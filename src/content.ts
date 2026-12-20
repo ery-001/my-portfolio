@@ -101,7 +101,9 @@ export const projects: Project[] = [
   },
 ];
 
-export const more = [
+// href is optional: without one the entry shows as plain text.
+export const more: { name: string; what: string; href?: string; year: string }[] = [
+  { name: "Face Recognition", what: "Names registered people live on a webcam feed and marks everyone else as unknown, with Python and OpenCV", year: "2025" },
   { name: "Promage", what: "Project management API with live task updates over WebSockets", href: "https://github.com/ery-001/project-management-system", year: "2025" },
   { name: "JWT Auth", what: "Sign-up, email activation and password reset, ready to drop into Django", href: "https://github.com/ery-001/Authentication-BasicAuth-SImpleJWT", year: "2025" },
 ];
@@ -119,7 +121,7 @@ export const tools = [
   { name: "AWS", used: ["Nairanest"] },
   { name: "TensorFlow", used: ["Fracture detection"] },
   { name: "Three.js", used: ["This site"] },
-  { name: "Python", used: ["MedPatch", "Fracture detection", "DevDeploy", "Promage", "JWT Auth"] },
+  { name: "Python", used: ["MedPatch", "Fracture detection", "DevDeploy", "Promage", "JWT Auth", "Face Recognition"] },
 ];
 
 // Newest first. A section stays hidden until it has an entry.

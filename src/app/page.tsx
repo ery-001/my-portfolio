@@ -123,7 +123,11 @@ export default function Home() {
             <ul>
               {more.map((m) => (
                 <li key={m.name}>
-                  <a href={m.href}><b>{m.name}</b><span>{m.what}</span><span>{m.year}</span></a>
+                  {m.href ? (
+                    <a href={m.href}><b>{m.name}</b><span>{m.what}</span><span>{m.year}</span></a>
+                  ) : (
+                    <div><b>{m.name}</b><span>{m.what}</span><span>{m.year}</span></div>
+                  )}
                 </li>
               ))}
             </ul>
