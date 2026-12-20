@@ -4,7 +4,7 @@ import Stage from "@/components/Stage";
 import MessageForm from "@/components/MessageForm";
 import Tools from "@/components/Tools";
 import Trophy from "@/components/Trophy";
-import { awards, cards, certifications, education, experience, more, person, projects, type Card, type Entry } from "@/content";
+import { about, awards, cards, certifications, education, experience, more, person, projects, type Card, type Entry } from "@/content";
 
 // Vercel keeps no local files, so there the form needs Turso. Without it, it opens an email instead.
 const canSave = !process.env.VERCEL || !!process.env.TURSO_DATABASE_URL;
@@ -49,6 +49,7 @@ export default function Home() {
       <Stage />
       <header>
         <nav aria-label="Main">
+          <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#tools">Tools</a>
           <a href="#contact">Contact</a>
@@ -65,6 +66,19 @@ export default function Home() {
           <div className="intro">
             <p><b>{person.role}.</b> {person.intro}</p>
           </div>
+        </section>
+
+        <section className="about" id="about" aria-labelledby="about-h">
+          <div className="story">
+            <h2 id="about-h">About me</h2>
+            <p className="line">{about.lead}</p>
+            {about.story.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
+          </div>
+          <ul className="highlights" aria-label="Highlights">
+            {about.highlights.map((h) => (
+              <li key={h.label}><b>{h.value}</b><span>{h.label}</span></li>
+            ))}
+          </ul>
         </section>
 
         <div id="work">

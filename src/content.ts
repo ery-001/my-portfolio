@@ -11,6 +11,25 @@ export const person = {
   email: "ajayiery@gmail.com",
 };
 
+// The About section, straight after the name. Every fact here is also shown, with its source, further down.
+export const about = {
+  lead: "I build whole products, not just parts of them: the code on the device, the backend, the model, the app, and the pipeline that ships it.",
+  story: [
+    "I studied Computer Science at Thomas Adewumi University in Kwara State and graduated in 2026. Before I finished, I was already working: as a full-stack engineer at Waterpoints Multiconcepts, a software engineer at Pavilion Labs and Nairanest Finance, and an AI researcher at the university. I also served as Assistant Software Director of NACOS, the computing students’ association.",
+    "My best-known work is MedPatch, a wearable patch that looks for early signs of illnesses like malaria and diabetes. I built all of its software, from the microcontroller code and serial reader to the APIs, the machine learning model and the app. Our team came second of 102 at the AFRETEC-UNILAG Innovation-in-Health Challenge, won a ₦1.5m grant, reached the grand finale of the NextGen Innovation Challenge in London, and became a company, MedPatch Technologies Ltd, which I co-founded.",
+    "Today I’m a software engineer at Pavilion Labs, building full-stack applications, APIs and the pipelines that ship them. I hold IBM’s DevOps and Software Engineering professional certificate, and I’m based in Abuja, Nigeria.",
+  ],
+  highlights: [
+    { value: "2nd of 102", label: "teams at the AFRETEC-UNILAG Innovation-in-Health Challenge, 2025" },
+    { value: "₦1.5m", label: "grant won by Team MedPatch" },
+    { value: "Finalist", label: "NextGen Innovation Challenge grand finale, London, 2026" },
+    { value: "Co-founder", label: "MedPatch Technologies Ltd" },
+    { value: "88%", label: "of abnormal X-rays caught by my fracture detection model" },
+    { value: "IBM", label: "DevOps and Software Engineering professional certificate, 2026" },
+    { value: "BSc", label: "Computer Science, Thomas Adewumi University, 2026" },
+  ],
+};
+
 export type Project = {
   id: string;
   name: string;

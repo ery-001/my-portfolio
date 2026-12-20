@@ -41,6 +41,20 @@ h1 i { display: inline-block; font-style: normal; font-stretch: 112%; }
 .intro { max-width: 35rem; margin-top: clamp(18px, 3svh, 32px); font-size: clamp(17px, 1.35vw, 20px); background: var(--ground); box-shadow: 0 0 26px 22px var(--ground); }
 h1 { position: relative; z-index: 1; }
 
+/* About: a solid block, so the hills behind it don't cross the text */
+.about { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 110px); align-items: start; padding: clamp(80px, 12svh, 140px) var(--gut); }
+.about::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--ground); mask: linear-gradient(transparent, #000 clamp(60px, 10svh, 120px), #000 calc(100% - clamp(60px, 10svh, 120px)), transparent); }
+.about h2 { font-size: clamp(38px, 5.2vw, 84px); }
+.story { max-width: 40rem; }
+.story p + p { margin-top: 1em; }
+.story .line { margin-bottom: 1.2em; }
+.highlights { border-top: 2px solid #fff; }
+.highlights li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 4px 20px; align-items: baseline; padding: 16px 0; border-bottom: 2px solid #fff; }
+.highlights b { font: 800 clamp(24px, 2.3vw, 36px)/1.05 var(--display), sans-serif; font-stretch: 85%; }
+.highlights span { font-size: 15px; line-height: 1.4; }
+@media (max-width: 899px) { .about { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .highlights li { grid-template-columns: minmax(0, 1fr); } }
+
 /* Chapters */
 .chapter { position: relative; z-index: 1; padding-inline: var(--gut); }
 .panel h2 { font-size: clamp(38px, 5.2vw, 84px); }
