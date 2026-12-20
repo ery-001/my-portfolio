@@ -9,6 +9,8 @@ export const person = {
   linkedin: "https://www.linkedin.com/in/ajayiery",
   // Shown publicly. The contact form saves to the database and doesn't use it, except as a fallback.
   email: "ajayiery@gmail.com",
+  // Phone number removed from this copy.
+  cv: "/erioluwa-ajayi-cv.pdf",
 };
 
 // The About section, straight after the name. Every fact here is also shown, with its source, further down.
@@ -16,8 +18,8 @@ export const about = {
   lead: "I build whole products, not just parts of them: the code on the device, the backend, the model, the app, and the pipeline that ships it.",
   story: [
     "I studied Computer Science at Thomas Adewumi University in Kwara State and graduated in 2026. Before I finished, I was already working: as a full-stack engineer at Waterpoints Multiconcepts, a software engineer at Pavilion Labs and Nairanest Finance, and an AI researcher at the university. I also served as Assistant Software Director of NACOS, the computing students’ association.",
-    "My best-known work is MedPatch, a wearable patch that looks for early signs of illnesses like malaria and diabetes. I built all of its software, from the microcontroller code and serial reader to the APIs, the machine learning model and the app. Our team came second of 102 at the AFRETEC-UNILAG Innovation-in-Health Challenge, won a ₦1.5m grant, reached the grand finale of the NextGen Innovation Challenge in London, and became a company, MedPatch Technologies Ltd, which I co-founded.",
-    "Today I’m a software engineer at Pavilion Labs, building full-stack applications, APIs and the pipelines that ship them. I hold IBM’s DevOps and Software Engineering professional certificate, and I’m based in Abuja, Nigeria.",
+    "My best-known work is MedPatch, a wearable patch that looks for early signs of illnesses like malaria and diabetes. As the team’s lead software engineer, I built all of its software, from the circuits and microcontroller code to the APIs, the machine learning model and the app. Our team came second of 102 at the AFRETEC-UNILAG Innovation-in-Health Challenge, won a ₦1.5m grant, reached the grand finale of the NextGen Innovation Challenge in London, and became a company, MedPatch Technologies Ltd, which I co-founded.",
+    "Today I’m a software engineer at Pavilion Labs, building full-stack applications, APIs and the pipelines that ship them. On the infrastructure side I work with AWS, Docker, Kubernetes and Helm, Terraform and Ansible, Jenkins, GitHub Actions and GitLab CI, and Prometheus and Grafana for monitoring. I hold IBM’s DevOps and Software Engineering professional certificate and a technical writing certificate, so I document what I build. I’m based in Abuja, Nigeria.",
   ],
   highlights: [
     { value: "2nd of 102", label: "teams at the AFRETEC-UNILAG Innovation-in-Health Challenge, 2025" },
@@ -186,6 +188,7 @@ export const certifications: Entry[] = [
   },
   { title: "Scalable Web Applications on Kubernetes", org: "IBM, on Cognitive Class", when: "Oct 2026", href: "https://courses.cognitiveclass.ai/certificates/1d20c51a1a654f0a925ec45c8225a5c3" },
   { title: "Docker Essentials", org: "IBM, on Cognitive Class", when: "Oct 2026", href: "https://courses.cognitiveclass.ai/certificates/4fc8069af3c04e6a826370d956477641" },
-  { title: "Technical Writing Essentials" },
-  { title: "Microsoft Office Specialist", org: "Excel 2013" },
+  { title: "Technical Writing Essentials", org: "Alison", when: "Oct 2026" },
+  { title: "Introduction to Modern Database Systems", org: "Saylor Academy, CS403", when: "Aug 2026" },
+  { title: "Microsoft Office Specialist", org: "Microsoft, Excel 2013", when: "Jun 2019" },
 ];

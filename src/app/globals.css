@@ -48,6 +48,8 @@ h1 { position: relative; z-index: 1; }
 .story { max-width: 40rem; }
 .story p + p { margin-top: 1em; }
 .story .line { margin-bottom: 1.2em; }
+.story .cv { margin-top: 28px; gap: 10px; }
+.cv small { font-size: 13px; font-weight: 500; opacity: 0.7; }
 .highlights { border-top: 2px solid #fff; }
 .highlights li { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 4px 20px; align-items: baseline; padding: 16px 0; border-bottom: 2px solid #fff; }
 .highlights b { font: 800 clamp(24px, 2.3vw, 36px)/1.05 var(--display), sans-serif; font-stretch: 85%; }

@@ -73,6 +73,7 @@ export default function Home() {
             <h2 id="about-h">About me</h2>
             <p className="line">{about.lead}</p>
             {about.story.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
+            <a className="go cv" href={person.cv} download>Download my CV <small>PDF, 4 pages</small></a>
           </div>
           <ul className="highlights" aria-label="Highlights">
             {about.highlights.map((h) => (
@@ -139,6 +140,7 @@ export default function Home() {
               <a href={`mailto:${person.email}`}><b>Email</b><span>{person.email}</span></a>
               <a href={person.linkedin}><b>LinkedIn</b><span>{short(person.linkedin)}</span></a>
               <a href={person.github}><b>GitHub</b><span>{short(person.github)}</span></a>
+              <a href={person.cv} download><b>CV</b><span>Download, PDF</span></a>
             </div>
           </div>
         </section>
